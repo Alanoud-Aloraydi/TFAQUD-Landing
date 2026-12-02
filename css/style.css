@@ -244,7 +244,7 @@ a { color: var(--violet); }
 .follow { text-align: center; }
 .follow h2 { margin-bottom: 10px; }
 .follow-lead { color: var(--slate); font-size: 1.15rem; margin-bottom: 40px; }
-.accounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+.accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 600px; margin: 0 auto; }
 .account {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 32px 22px 26px; border-radius: 32px; text-decoration: none; color: var(--ink);

@@ -64,7 +64,7 @@ const EN = {
   repoText: 'All the work, documentation and tests are open to explore', repoBtn: 'View the repository on GitHub',
   followTitle: 'Follow the Tafaqod journey',
   followLead: 'Real moments from family caregiving, and every app update before anyone else',
-  xText: 'Launch news and updates as they happen', igText: 'Stories from everyday care at home',
+  xText: 'Launch news and updates as they happen',
   ttText: 'Short videos that show the app step by step', followBtn: 'Follow',
   foot: 'Tafaqod, a Holberton School Portfolio Project, 2026', contact: 'Email us:'
 };
