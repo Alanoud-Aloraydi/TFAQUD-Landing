@@ -1,6 +1,6 @@
 // English texts. Arabic is read from the page itself on load.
 const EN = {
-  title: 'Tafaqod | Care the whole family shares',
+  title: 'Tafaqod | Because our family matters to us',
   brand: 'Tafaqod',
   navFeatures: 'Features', navDemo: 'Demo', navJoin: 'Beta', navAbout: 'Our story', navFaq: 'FAQ',
   ctaShort: 'Try the app',
@@ -92,9 +92,7 @@ function setLang(next) {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   document.getElementById('lang').textContent = lang === 'en' ? 'العربية' : 'English';
-  try { localStorage.setItem('lang', lang); } catch (e) { /* storage blocked */ }
   document.dispatchEvent(new Event('langchange'));
 }
 
 document.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
-try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) { /* storage blocked */ }

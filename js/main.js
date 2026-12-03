@@ -29,27 +29,6 @@ const stepper = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -45% 0px' });
 steps.forEach(s => stepper.observe(s));
 
-// Demo video: HLS stream of the original file, quality adapts to the connection.
-// Safari and iPhone play HLS natively; other browsers load hls.js when the video comes near.
-const video = document.getElementById('demoVideo');
-function attachVideo() {
-  if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = video.dataset.src; return; }
-  const s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
-  s.onload = () => {
-    if (!window.Hls || !Hls.isSupported()) return;
-    const hls = new Hls({ autoStartLoad: false, startLevel: 0, capLevelToPlayerSize: false });
-    hls.loadSource(video.dataset.src);
-    hls.attachMedia(video);
-    video.addEventListener('play', () => hls.startLoad(), { once: true });
-  };
-  document.head.appendChild(s);
-}
-const videoWatch = new IntersectionObserver(entries => {
-  if (entries.some(e => e.isIntersecting)) { videoWatch.disconnect(); attachVideo(); }
-}, { rootMargin: '600px 0px' });
-videoWatch.observe(video);
-
 // Highlight the nav link of the section on screen
 const links = document.querySelectorAll('.nav a');
 const spy = new IntersectionObserver(entries => {
